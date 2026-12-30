@@ -1,4 +1,5 @@
 import { autoUpdater } from "electron-updater";
+import { desktopRelease, desktopReleasesUrl } from "@/shared/desktopRelease";
 import type { CraftStationChannel } from "@/shared/channel";
 import type { UpdateStatus } from "@/shared/ipc";
 import type { CraftStationDiagnosticTags } from "@/shared/diagnostics/sentryPrivacy";
@@ -29,24 +30,13 @@ const DOWNLOAD_RETRY_DELAYS_MS = [500, 1_000] as const;
 const DOWNLOAD_STALL_TIMEOUT_MS = 120_000;
 const DOWNLOAD_STALL_POLL_MS = 15_000;
 const TRANSIENT_REPORT_COOLDOWN_MS = 6 * 60 * 60 * 1_000;
-const GITHUB_UPDATE_OWNER = "HernanJiang";
-const GITHUB_UPDATE_REPO = "CraftStation";
-const GITHUB_RELEASES_URL = `https://github.com/${GITHUB_UPDATE_OWNER}/${GITHUB_UPDATE_REPO}/releases`;
-const GITEE_RELEASES_URL = "https://gitee.com/HernanJiang/CraftStation/releases";
+declare const __MAC_MANUAL_UPDATES__: boolean | undefined;
 
-/** Mainland time zones get the Gitee release page; everyone else stays on GitHub. */
-function manualReleasesUrl(): string {
-  try {
-    const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-    if (timeZone === "Asia/Shanghai" || timeZone === "Asia/Urumqi") return GITEE_RELEASES_URL;
-  } catch {
-    // Intl can fail in locked-down hosts; GitHub remains the default.
-  }
-  return GITHUB_RELEASES_URL;
-}
-
-function isPortableWindowsBuild(): boolean {
-  return Boolean(process.env.PORTABLE_EXECUTABLE_DIR);
+function requiresManualDownload(): boolean {
+  return (
+    Boolean(process.env.PORTABLE_EXECUTABLE_DIR) ||
+    (typeof __MAC_MANUAL_UPDATES__ !== "undefined" && __MAC_MANUAL_UPDATES__)
+  );
 }
 
 export interface AutoUpdaterController {
@@ -249,7 +239,7 @@ export function createAutoUpdaterController(
         // Download starts in the update-available handler so a late event
         // still runs after this deadline. Only release the gate when nothing
         // is downloading.
-        if (!(updateAvailable && !updateReady && !isPortableWindowsBuild())) {
+        if (!(updateAvailable && !updateReady && !requiresManualDownload())) {
           checkInFlight = false;
         }
       })
@@ -289,7 +279,7 @@ export function createAutoUpdaterController(
     // A renderer stuck during hydration cannot reach the normal install
     // button. Once an update is downloaded, Cmd/Ctrl+Q still provides a
     // main-process-owned recovery path that applies it on quit.
-    autoUpdater.autoInstallOnAppQuit = !isPortableWindowsBuild();
+    autoUpdater.autoInstallOnAppQuit = !requiresManualDownload();
     autoUpdater.forceDevUpdateConfig = Boolean(process.env.UPDATE_SERVER_URL);
     (autoUpdater as { requestTimeout?: number }).requestTimeout = CHECK_REQUEST_TIMEOUT_MS;
 
@@ -306,8 +296,7 @@ export function createAutoUpdaterController(
     } else {
       autoUpdater.setFeedURL({
         provider: "github",
-        owner: GITHUB_UPDATE_OWNER,
-        repo: GITHUB_UPDATE_REPO,
+        ...desktopRelease,
       });
     }
 
@@ -317,12 +306,12 @@ export function createAutoUpdaterController(
     });
     autoUpdater.on("update-available", (info) => {
       updateAvailable = true;
-      if (isPortableWindowsBuild()) {
+      if (requiresManualDownload()) {
         checkInFlight = false;
         sendStatus({
           type: "update-available",
           version: info.version,
-          manualDownloadUrl: manualReleasesUrl(),
+          manualDownloadUrl: desktopReleasesUrl,
           openDownload: notifyOnFailure,
         });
         return;
@@ -394,10 +383,12 @@ export function createAutoUpdaterController(
   }
 
   async function startUpdateDownload(): Promise<void> {
+    if (requiresManualDownload()) return;
     await beginDownload();
   }
 
   function installUpdate(): void {
+    if (requiresManualDownload()) return;
     // Stop the recurring check so it can't race quitAndInstall.
     if (periodicTimer) {
       clearInterval(periodicTimer);

@@ -5,8 +5,7 @@ import { readBridge } from "@/renderer/bridge";
 import { ChangelogView } from "@/renderer/components/changelog/ChangelogView";
 import { useChangelogStore } from "@/renderer/state/changelogStore";
 import { SettingsPage } from "./SettingsForm";
-
-const RELEASES_URL = "https://github.com/HernanJiang/CraftStation/releases";
+import { desktopReleasesUrl as RELEASES_URL } from "@/shared/desktopRelease";
 
 export function ChangelogSettings() {
   const { t } = useLingui();

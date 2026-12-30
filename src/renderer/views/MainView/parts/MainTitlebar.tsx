@@ -32,8 +32,7 @@ import { envLabelForStatus } from "@/renderer/utils/acpRegistryAuth";
 import { extractAcpGenericInstanceId, type AgentStatus } from "@/shared/contracts";
 import { isNewerVersion } from "@/shared/agents/updateResolver";
 import { formatBytes } from "@/shared/formatBytes";
-
-const CRAFTSTATION_RELEASES_URL = "https://github.com/HernanJiang/CraftStation/releases";
+import { desktopReleasesUrl as CRAFTSTATION_RELEASES_URL } from "@/shared/desktopRelease";
 
 /**
  * "2.1 MB / 85.4 MB · 108 KB/s" — the proof-of-life detail for slow CDN

@@ -10,8 +10,8 @@ import { formatBytes } from "@/shared/formatBytes";
 import { SettingsPage } from "./SettingsForm";
 import appIconStableUrl from "../../../../../build/icon.png";
 import appIconNightlyUrl from "../../../../../build/icon-nightly.png";
+import { desktopRepositoryUrl as GITHUB_REPO } from "@/shared/desktopRelease";
 
-const GITHUB_REPO = "https://github.com/HernanJiang/CraftStation";
 const WEBSITE_URL = "https://craftstation.com/";
 
 function AboutLink(props: { href: string; children: React.ReactNode }) {
@@ -199,7 +199,7 @@ export function AboutSettings() {
             <Trans>Report an Issue</Trans>
           </AboutLink>
           <br />
-          <AboutLink href={`${GITHUB_REPO}/blob/master/LICENSE`}>
+          <AboutLink href={`${GITHUB_REPO}/blob/main/LICENSE`}>
             <Trans comment="Link to the license file">License</Trans>
           </AboutLink>
         </div>

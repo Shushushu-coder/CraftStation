@@ -31,6 +31,7 @@ import { scanRuntimeExternals } from "./runtime-externals.mjs";
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 const requireFromHere = createRequire(import.meta.url);
+const { desktopRelease } = requireFromHere("../src/shared/desktopRelease.ts");
 const channelTable = requireFromHere("./electron-builder.shared.cjs");
 const { restoreMacUpdaterManifests, snapshotMacUpdaterManifests } = requireFromHere(
   "./mac-updater-manifest.cjs",
@@ -631,9 +632,8 @@ function buildElectronBuilderConfig(macArtifactKind = "branded") {
   const publishChannelLine = updaterChannel ? `\n  channel: ${updaterChannel}` : "";
   const macEntitlements = "build/entitlements.mac.plist";
   const macEntitlementsInherit = "build/entitlements.mac.plist";
-  // Forks and local builds without Developer ID credentials still produce
-  // unsigned zip/dmg artifacts instead of hard-failing: skip signing entirely
-  // (identity: null) and skip notarization, which cannot run unsigned anyway.
+  // Without Developer ID, sign locally so the ARM64 bundle has consistent
+  // signatures. Such builds offer a manual download instead of in-place updates.
   const macSigningConfigured = Boolean(process.env.CSC_LINK);
   const macNotarize =
     macSigningConfigured &&
@@ -641,7 +641,7 @@ function buildElectronBuilderConfig(macArtifactKind = "branded") {
       (process.env.APPLE_ID && process.env.APPLE_APP_SPECIFIC_PASSWORD) ||
       process.env.APPLE_API_KEY,
     );
-  const macIdentityLine = macSigningConfigured ? "" : "\n  identity: null";
+  const macIdentityLine = macSigningConfigured ? "" : '\n  identity: "-"';
   const packagedDistFilesYaml = PACKAGED_DIST_FILES.map((glob) =>
     glob.startsWith("!") ? `  - "${glob}"` : `  - ${glob}`,
   ).join("\n");
@@ -714,8 +714,8 @@ afterPack: build/after-pack.cjs
 
 publish:
   provider: github
-  owner: HernanJiang
-  repo: CraftStation${publishChannelLine}
+  owner: ${desktopRelease.owner}
+  repo: ${desktopRelease.repo}${publishChannelLine}
 
 win:
   target:

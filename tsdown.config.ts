@@ -26,6 +26,9 @@ const buildDefines = {
   __BUILD_SENTRY_DSN__: JSON.stringify(readEnvValue("SENTRY_DSN")),
   __BUILD_SENTRY_ENVIRONMENT__: JSON.stringify(readEnvValue("SENTRY_ENVIRONMENT")),
   __CRAFTSTATION_CHANNEL__: JSON.stringify(channel),
+  __MAC_MANUAL_UPDATES__: JSON.stringify(
+    process.platform === "darwin" && !readEnvValue("CSC_LINK"),
+  ),
 };
 
 function packageNameFor(moduleId: string): string | null {

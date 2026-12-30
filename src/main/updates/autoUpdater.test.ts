@@ -49,6 +49,7 @@ describe("createAutoUpdaterController", () => {
   });
 
   afterEach(() => {
+    vi.unstubAllGlobals();
     vi.useRealTimers();
     if (previousPortableDir === undefined) delete process.env.PORTABLE_EXECUTABLE_DIR;
     else process.env.PORTABLE_EXECUTABLE_DIR = previousPortableDir;
@@ -84,7 +85,7 @@ describe("createAutoUpdaterController", () => {
     expect(autoUpdaterMock.requestTimeout).toBe(8_000);
     expect(autoUpdaterMock.setFeedURL).toHaveBeenCalledWith({
       provider: "github",
-      owner: "HernanJiang",
+      owner: "Shushushu-coder",
       repo: "CraftStation",
     });
   });
@@ -464,6 +465,28 @@ describe("createAutoUpdaterController", () => {
     await vi.advanceTimersByTimeAsync(136_000);
   });
 
+  it("offers a manual fork download for ad-hoc macOS builds without starting Squirrel", async () => {
+    vi.stubGlobal("__MAC_MANUAL_UPDATES__", true);
+    const send = vi.fn<(status: UpdateStatus) => void>();
+    const controller = createAutoUpdaterController(send, "stable", false);
+    controller.initialize();
+    autoUpdaterMock.checkForUpdates.mockImplementationOnce(async () => {
+      autoUpdaterMock.emit("update-available", { version: "1.12.0" });
+    });
+    await controller.checkForUpdate({ automatic: true });
+    expect(send).toHaveBeenCalledWith({
+      type: "update-available",
+      version: "1.12.0",
+      manualDownloadUrl: "https://github.com/Shushushu-coder/CraftStation/releases",
+      openDownload: false,
+    });
+    await controller.startUpdateDownload();
+    controller.installUpdate();
+    expect(autoUpdaterMock.downloadUpdate).not.toHaveBeenCalled();
+    expect(autoUpdaterMock.quitAndInstall).not.toHaveBeenCalled();
+    expect(autoUpdaterMock.autoInstallOnAppQuit).toBe(false);
+  });
+
   it("points portable Windows builds at GitHub Releases instead of auto-installing", async () => {
     const previous = process.env.PORTABLE_EXECUTABLE_DIR;
     process.env.PORTABLE_EXECUTABLE_DIR = "D:\\CraftStation";
@@ -482,9 +505,7 @@ describe("createAutoUpdaterController", () => {
       expect(sendStatus).toHaveBeenCalledWith({
         type: "update-available",
         version: "1.2.6",
-        manualDownloadUrl: expect.stringMatching(
-          /^https:\/\/(github\.com|gitee\.com)\/HernanJiang\/CraftStation\/releases$/,
-        ),
+        manualDownloadUrl: "https://github.com/Shushushu-coder/CraftStation/releases",
         openDownload: true,
       });
     } finally {

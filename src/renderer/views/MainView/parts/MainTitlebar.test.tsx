@@ -266,7 +266,7 @@ describe("MainTitlebar CLI 更新入口", () => {
     fireEvent.click(screen.getByTestId("titlebar-update-progress"));
 
     expect(bridgeMock.openExternal).toHaveBeenCalledWith(
-      "https://github.com/HernanJiang/CraftStation/releases",
+      "https://github.com/Shushushu-coder/CraftStation/releases",
     );
     expect(bridgeMock.installUpdate).not.toHaveBeenCalled();
     expect(screen.getByTestId("titlebar-update-progress")).toHaveTextContent(
