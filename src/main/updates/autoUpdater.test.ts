@@ -123,6 +123,21 @@ describe("createAutoUpdaterController", () => {
     expect(reportError).not.toHaveBeenCalled();
   });
 
+  it("reports no updates for a fork with no published versions", async () => {
+    const sendStatus = vi.fn<(status: { type: string }) => void>();
+    const reportError = vi.fn<(error: unknown, tags?: Record<string, string>) => void>();
+    const controller = createAutoUpdaterController(sendStatus, "stable", false, reportError);
+    controller.initialize();
+    const failure = new Error("No published versions on GitHub");
+    autoUpdaterMock.checkForUpdates.mockImplementationOnce(async () => {
+      autoUpdaterMock.emit("error", failure);
+      throw failure;
+    });
+    await controller.checkForUpdate();
+    expect(sendStatus).toHaveBeenLastCalledWith({ type: "update-not-available" });
+    expect(reportError).not.toHaveBeenCalled();
+  });
+
   it("keeps automatic check failures silent", async () => {
     const sendStatus = vi.fn<(status: { type: string; message?: string }) => void>();
     const controller = createAutoUpdaterController(sendStatus, "stable", false, vi.fn());

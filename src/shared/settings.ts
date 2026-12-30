@@ -271,6 +271,13 @@ export function normalizeTopShortcutOrder(order: readonly string[] | undefined):
   return [...new Set(base.map((id) => id.trim()).filter((id) => id.length > 0))];
 }
 
+// The Mac build must not upgrade external command-line tools on first launch.
+// Electron's sandboxed renderer has no Node process, so use its platform there.
+const autoUpdateAgentClisByDefault =
+  typeof process !== "undefined" && process.platform
+    ? process.platform !== "darwin"
+    : typeof navigator === "undefined" || !navigator.platform.startsWith("Mac");
+
 export const sharedSettingsSchema = z.object({
   themeMode: themeModeSchema,
   /**
@@ -444,9 +451,9 @@ export const sharedSettingsSchema = z.object({
   craftPolicy: craftPolicyLimitsSchema.default({}),
   /**
    * 自动更新各 agent CLI：版本检查发现更新时自动执行该 CLI 的更新管线
-   * （与右上角手动更新同一通道）。默认开启；关闭后仍可手动更新。
+   * （与右上角手动更新同一通道）。macOS 默认关闭，仍可手动更新。
    */
-  autoUpdateAgentClis: z.boolean().default(true),
+  autoUpdateAgentClis: z.boolean().default(autoUpdateAgentClisByDefault),
   /** Days a thread can stay marked done before it is auto-archived. 0 disables auto-archive. */
   autoArchiveDoneAfterDays: z.number().int().min(0),
   /**
@@ -816,7 +823,7 @@ export const defaultSharedSettings: SharedSettings = {
   turnRetryMaxAttempts: 2,
   turnRetryIntervalSeconds: 5,
   craftPolicy: {},
-  autoUpdateAgentClis: true,
+  autoUpdateAgentClis: autoUpdateAgentClisByDefault,
   autoArchiveDoneAfterDays: 3,
   archiveRetention: "7d",
   scrollSpeed: 2,

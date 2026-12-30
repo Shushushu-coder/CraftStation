@@ -103,6 +103,14 @@ export function classifyUpdateFailure(
   if (hasTimeoutName(error) || isTransientHttp(error)) {
     return { kind: "transient-network", retryable: true };
   }
+  // A new fork has an empty releases feed until its first published build.
+  // A published release missing its manifest is still an error on stable.
+  if (
+    operation === "check" &&
+    (code === "ERR_UPDATER_NO_PUBLISHED_VERSIONS" || message === "No published versions on GitHub")
+  ) {
+    return { kind: "optional-manifest-missing", retryable: false };
+  }
   if (isMissingUpdateFeed(error, operation)) {
     return {
       kind: channel === "nightly" ? "optional-manifest-missing" : "required-manifest-missing",

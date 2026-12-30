@@ -14,8 +14,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: craftstation-arm64-${{ github.ref }}
-  cancel-in-progress: false
+  group: craftstation-arm64-${{ github.ref }}${{ inputs.publish && '-publish' || '' }}
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 
 jobs:
   build:
@@ -53,8 +53,10 @@ jobs:
           pnpm run typecheck
           pnpm run lint
           pnpm run test src/main/macDockIcon.test.ts src/main/macEntitlements.test.ts \
-            src/main/tray.test.ts src/main/updates/autoUpdater.test.ts \
-            src/shared/macUpdaterPackaging.test.ts src/shared/packagedNativeFiles.test.ts
+            src/main/tray.test.ts src/main/updates/autoUpdater.test.ts src/main/sharedSettingsFile.test.ts \
+            src/shared/macUpdaterPackaging.test.ts src/shared/packagedNativeFiles.test.ts \
+            src/main/updates/updateErrorPolicy.test.ts src/renderer/views/MainView/parts/CliUpdateMenu.test.tsx \
+            src/renderer/views/MainView/parts/MainTitlebar.test.tsx
       - name: Build arm64 DMG, update ZIP and metadata
         env:
           CSC_LINK: ${{ secrets.MAC_CSC_LINK }}

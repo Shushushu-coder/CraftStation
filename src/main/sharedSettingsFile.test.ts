@@ -399,6 +399,15 @@ describe("sharedSettingsFile", () => {
     expect(migrated).not.toHaveProperty("crossagentPausedProviders");
   });
 
+  it("keeps CLI upgrades opt-in on fresh Macs and respects existing preferences", () => {
+    const path = join(makeTempDir(), "settings.json");
+    expect(readSharedSettingsFile(path).autoUpdateAgentClis).toBe(process.platform !== "darwin");
+    for (const autoUpdateAgentClis of [true, false]) {
+      writeSharedSettingsFile(path, { ...defaultSharedSettings, autoUpdateAgentClis });
+      expect(readSharedSettingsFile(path).autoUpdateAgentClis).toBe(autoUpdateAgentClis);
+    }
+  });
+
   it("returns defaults when the settings file does not exist", () => {
     const settingsPath = join(makeTempDir(), "missing.json");
     expect(readSharedSettingsFile(settingsPath)).toEqual(defaultSharedSettings);

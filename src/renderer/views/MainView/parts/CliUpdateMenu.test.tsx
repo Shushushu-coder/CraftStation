@@ -276,7 +276,7 @@ describe("CliUpdateMenu", () => {
     expect(item.textContent).toContain("110.0 KB/s");
     fireEvent.click(within(menu).getByRole("menuitem", { name: /Download in browser instead/u }));
     expect(bridgeMock.openExternal).toHaveBeenCalledWith(
-      "https://github.com/HernanJiang/CraftStation/releases",
+      "https://github.com/Shushushu-coder/CraftStation/releases",
     );
     useUpdateStore.setState({
       phase: "idle",

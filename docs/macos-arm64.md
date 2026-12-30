@@ -17,6 +17,10 @@ git push origin main
 
 未配置 Apple 证书时，构建使用本地签名，未经 Apple 公证。macOS 可能拦截从网上下载的应用，客户端发现新版本时会提示手动下载。正式分发时，在仓库的 Actions secrets 配置 Developer ID Application 证书 `MAC_CSC_LINK` 和密码 `MAC_CSC_KEY_PASSWORD`，并为公证配置 `APPLE_ID`、`APPLE_APP_SPECIFIC_PASSWORD` 和 `APPLE_TEAM_ID`。
 
+## 命令行工具
+
+macOS 初次使用默认关闭外部 CLI 自动更新。可在设置中手动开启，也可从右上角逐个更新。已有配置会保留。使用 Codex 或 Claude Code 之前，需要在本机安装对应的 CLI 并配置账户。
+
 ## 本机构建
 
 使用 arm64 版 Node.js 24、项目指定版本的 pnpm、Rust stable 和 Xcode 命令行工具。在仓库根目录运行以下命令。
