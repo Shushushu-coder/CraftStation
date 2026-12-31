@@ -13,7 +13,11 @@
 <p align="center">
   <a href="./README.md">English</a>
   ·
-  <a href="https://github.com/HernanJiang/CraftStation/releases/latest">下载</a>
+  <a href="https://github.com/Shushushu-coder/CraftStation/releases/download/v1.11.27/CraftStation-1.11.27-arm64.dmg"><strong>下载 Mac 版（Apple 芯片）</strong></a>
+  ·
+  <a href="#macos">安装说明</a>
+  ·
+  <a href="https://github.com/HernanJiang/CraftStation/releases/latest">下载 Windows 版</a>
   ·
   <a href="./LICENSE">Apache 2.0</a>
 </p>
@@ -98,13 +102,29 @@ Harness 总览把 **渠道 → 模型 → 最终 Harness / CLI** 连成可视路
 
 ## 开始使用
 
-**[下载最新版本 →](https://github.com/HernanJiang/CraftStation/releases/latest)**
+### macOS
 
-1. 选择 **Windows x64 安装包**（`CraftStation-Setup-…-x64.exe`）或 **便携版**（`CraftStation-Portable-…-x64.exe`）。安装包按向导安装；便携版双击即可运行。
-2. 打开 CraftStation，连接你的账号。Agent CLI 使用官方工具和你已有的订阅，按需安装或授权想用的 Harness。
-3. 打开项目，用 **Auto** 选择模型或选用已保存的 **Recipe**，发送第一个任务。
+**[下载 CraftStation v1.11.27（DMG，约 161 MB）](https://github.com/Shushushu-coder/CraftStation/releases/download/v1.11.27/CraftStation-1.11.27-arm64.dmg)** · [查看最新 Mac 版本](https://github.com/Shushushu-coder/CraftStation/releases/latest)
+
+此安装包仅适用于搭载 **Apple 芯片** 的 Mac。可在苹果菜单的“关于本机”中查看芯片型号。
+
+1. 打开下载的 `CraftStation-1.11.27-arm64.dmg`，将 **CraftStation** 拖入“应用程序”文件夹。
+2. 推出磁盘映像，从“应用程序”打开 **CraftStation**。
+
+> 此版本采用本地签名，未经 Apple 公证。如果 macOS 阻止首次打开，请先确认下载来源并核对[发布页](https://github.com/Shushushu-coder/CraftStation/releases/tag/v1.11.27)中的 `SHA256SUMS`，再参考 [Apple 的安全提示](https://support.apple.com/zh-cn/guide/mac-help/mh40616/mac)。
+
+### Windows
+
+**[下载 Windows 版（上游仓库）](https://github.com/HernanJiang/CraftStation/releases/latest)**
+
+选择 **Windows x64 安装包**（`CraftStation-Setup-…-x64.exe`）或 **便携版**（`CraftStation-Portable-…-x64.exe`）。安装包按向导安装；便携版双击即可运行。
 
 Windows 包已包含桌面运行时和 CLIProxyAPI 兼容桥，无需另外配置 Electron 或 Node.js 即可运行应用。各版本提供的平台与下载文件以发布页面为准。
+
+### 首次使用
+
+1. 打开 CraftStation，连接你的账号。Agent CLI 使用官方工具和你已有的订阅，按需安装或授权想用的 Harness。
+2. 打开项目，用 **Auto** 选择模型或选用已保存的 **Recipe**，发送第一个任务。
 
 ## 许可证
 

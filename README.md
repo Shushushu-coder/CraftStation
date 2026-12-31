@@ -13,7 +13,11 @@
 <p align="center">
   <a href="./README.zh-CN.md">中文</a>
   ·
-  <a href="https://github.com/HernanJiang/CraftStation/releases/latest">Download</a>
+  <a href="https://github.com/Shushushu-coder/CraftStation/releases/download/v1.11.27/CraftStation-1.11.27-arm64.dmg"><strong>Download for Mac (Apple silicon)</strong></a>
+  ·
+  <a href="#macos">Install guide</a>
+  ·
+  <a href="https://github.com/HernanJiang/CraftStation/releases/latest">Download for Windows</a>
   ·
   <a href="./LICENSE">Apache 2.0</a>
 </p>
@@ -98,13 +102,29 @@ New sessions follow the pool's scheduling rules. Order accounts by priority, and
 
 ## Get started
 
-**[Download the latest release →](https://github.com/HernanJiang/CraftStation/releases/latest)**
+### macOS
 
-1. Choose the **Windows x64 installer** (`CraftStation-Setup-…-x64.exe`) or **portable build** (`CraftStation-Portable-…-x64.exe`). Run the installer for a regular installation, or double-click the portable executable.
-2. Open CraftStation and connect your accounts. Agent CLIs use their official tools and your existing subscriptions; install or authorize the Harnesses you want to use.
-3. Open a project, select a model with **Auto** or a saved **Recipe**, and send your first task.
+**[Download CraftStation v1.11.27 (DMG, 161 MB)](https://github.com/Shushushu-coder/CraftStation/releases/download/v1.11.27/CraftStation-1.11.27-arm64.dmg)** · [Latest Mac release](https://github.com/Shushushu-coder/CraftStation/releases/latest)
+
+This build requires a Mac with **Apple silicon**. Check your chip under **Apple menu → About This Mac**.
+
+1. Open `CraftStation-1.11.27-arm64.dmg` and drag **CraftStation** into **Applications**.
+2. Eject the disk image and open **CraftStation** from **Applications**.
+
+> This build has an ad hoc signature and has not been notarized by Apple. If macOS blocks it on first launch, verify the download source and compare the DMG checksum with `SHA256SUMS` on the [release page](https://github.com/Shushushu-coder/CraftStation/releases/tag/v1.11.27). See [Apple’s guidance](https://support.apple.com/guide/mac-help/mh40616/mac) before proceeding.
+
+### Windows
+
+**[Download for Windows from upstream](https://github.com/HernanJiang/CraftStation/releases/latest)**
+
+Choose the **Windows x64 installer** (`CraftStation-Setup-…-x64.exe`) or **portable build** (`CraftStation-Portable-…-x64.exe`). Run the installer for a regular installation, or double-click the portable executable.
 
 The Windows package includes the desktop runtime and the CLIProxyAPI compatibility sidecar. No separate Electron or Node.js setup is required to run the packaged app. Available platforms and artifacts are listed on each release page.
+
+### First launch
+
+1. Open CraftStation and connect your accounts. Agent CLIs use their official tools and your existing subscriptions; install or authorize the Harnesses you want to use.
+2. Open a project, select a model with **Auto** or a saved **Recipe**, and send your first task.
 
 ## License
 
