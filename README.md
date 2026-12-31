@@ -13,9 +13,9 @@
 <p align="center">
   <a href="./README.zh-CN.md">中文</a>
   ·
-  <a href="https://github.com/Shushushu-coder/CraftStation/releases/download/v1.11.27/CraftStation-1.11.27-arm64.dmg"><strong>Download for Mac (Apple silicon)</strong></a>
+  <a href="https://github.com/Shushushu-coder/CraftStation/releases/download/v1.11.28/CraftStation-1.11.28-arm64.dmg"><strong>Download for Mac (Apple silicon)</strong></a>
   ·
-  <a href="https://github.com/Shushushu-coder/CraftStation/releases/download/v1.11.27/CraftStation-1.11.27-x64.dmg"><strong>Download for Mac (Intel)</strong></a>
+  <a href="https://github.com/Shushushu-coder/CraftStation/releases/download/v1.11.28/CraftStation-1.11.28-x64.dmg"><strong>Download for Mac (Intel)</strong></a>
   ·
   <a href="#macos">Install guide</a>
   ·
@@ -106,14 +106,14 @@ New sessions follow the pool's scheduling rules. Order accounts by priority, and
 
 ### macOS
 
-**Download CraftStation v1.11.27** · [Apple silicon (arm64, DMG)](https://github.com/Shushushu-coder/CraftStation/releases/download/v1.11.27/CraftStation-1.11.27-arm64.dmg) · [Intel (x64, DMG)](https://github.com/Shushushu-coder/CraftStation/releases/download/v1.11.27/CraftStation-1.11.27-x64.dmg) · [Latest Mac release](https://github.com/Shushushu-coder/CraftStation/releases/latest)
+**Download CraftStation v1.11.28** · [Apple silicon (arm64, DMG)](https://github.com/Shushushu-coder/CraftStation/releases/download/v1.11.28/CraftStation-1.11.28-arm64.dmg) · [Intel (x64, DMG)](https://github.com/Shushushu-coder/CraftStation/releases/download/v1.11.28/CraftStation-1.11.28-x64.dmg) · [Latest Mac release](https://github.com/Shushushu-coder/CraftStation/releases/latest)
 
 Open **Apple menu → About This Mac**. Choose **arm64** for an Apple M-series chip or **x64** for an Intel processor.
 
 1. Open the downloaded DMG and drag **CraftStation** into **Applications**.
 2. Eject the disk image and open **CraftStation** from **Applications**.
 
-> This build has an ad hoc signature and has not been notarized by Apple. If macOS blocks it on first launch, verify the download source and compare the DMG checksum with `SHA256SUMS` (or `SHA256SUMS-x64` for Intel) on the [release page](https://github.com/Shushushu-coder/CraftStation/releases/tag/v1.11.27). See [Apple’s guidance](https://support.apple.com/guide/mac-help/mh40616/mac) before proceeding.
+> This build has an ad hoc signature and has not been notarized by Apple. If macOS blocks it on first launch, verify the download source and compare the DMG checksum with `SHA256SUMS` (or `SHA256SUMS-x64` for Intel) on the [release page](https://github.com/Shushushu-coder/CraftStation/releases/tag/v1.11.28). See [Apple’s guidance](https://support.apple.com/guide/mac-help/mh40616/mac) before proceeding.
 
 ### Windows
 
