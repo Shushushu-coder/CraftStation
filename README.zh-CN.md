@@ -15,6 +15,8 @@
   ·
   <a href="https://github.com/Shushushu-coder/CraftStation/releases/download/v1.11.27/CraftStation-1.11.27-arm64.dmg"><strong>下载 Mac 版（Apple 芯片）</strong></a>
   ·
+  <a href="https://github.com/Shushushu-coder/CraftStation/releases/download/v1.11.27/CraftStation-1.11.27-x64.dmg"><strong>下载 Mac 版（Intel）</strong></a>
+  ·
   <a href="#macos">安装说明</a>
   ·
   <a href="https://github.com/HernanJiang/CraftStation/releases/latest">下载 Windows 版</a>
@@ -104,14 +106,14 @@ Harness 总览把 **渠道 → 模型 → 最终 Harness / CLI** 连成可视路
 
 ### macOS
 
-**[下载 CraftStation v1.11.27（DMG，约 161 MB）](https://github.com/Shushushu-coder/CraftStation/releases/download/v1.11.27/CraftStation-1.11.27-arm64.dmg)** · [查看最新 Mac 版本](https://github.com/Shushushu-coder/CraftStation/releases/latest)
+**下载 CraftStation v1.11.27** · [Apple 芯片 (arm64, DMG)](https://github.com/Shushushu-coder/CraftStation/releases/download/v1.11.27/CraftStation-1.11.27-arm64.dmg) · [Intel (x64, DMG)](https://github.com/Shushushu-coder/CraftStation/releases/download/v1.11.27/CraftStation-1.11.27-x64.dmg) · [查看最新 Mac 版本](https://github.com/Shushushu-coder/CraftStation/releases/latest)
 
-此安装包仅适用于搭载 **Apple 芯片** 的 Mac。可在苹果菜单的“关于本机”中查看芯片型号。
+在苹果菜单中打开“关于本机”。如果“芯片”显示 Apple M 系列，请下载 **arm64** 版。如果“处理器”显示 Intel，请下载 **x64** 版。
 
-1. 打开下载的 `CraftStation-1.11.27-arm64.dmg`，将 **CraftStation** 拖入“应用程序”文件夹。
+1. 打开下载的 DMG 文件，将 **CraftStation** 拖入“应用程序”文件夹。
 2. 推出磁盘映像，从“应用程序”打开 **CraftStation**。
 
-> 此版本采用本地签名，未经 Apple 公证。如果 macOS 阻止首次打开，请先确认下载来源并核对[发布页](https://github.com/Shushushu-coder/CraftStation/releases/tag/v1.11.27)中的 `SHA256SUMS`，再参考 [Apple 的安全提示](https://support.apple.com/zh-cn/guide/mac-help/mh40616/mac)。
+> 此版本采用本地签名，未经 Apple 公证。如果 macOS 阻止首次打开，请先确认下载来源并核对[发布页](https://github.com/Shushushu-coder/CraftStation/releases/tag/v1.11.27)中的 `SHA256SUMS`（Intel 版为 `SHA256SUMS-x64`），再参考 [Apple 的安全提示](https://support.apple.com/zh-cn/guide/mac-help/mh40616/mac)。
 
 ### Windows
 
