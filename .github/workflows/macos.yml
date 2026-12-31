@@ -46,7 +46,8 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: "24"
-          cache: pnpm
+          # Avoid long macOS tar extractions of the pnpm store.
+          package-manager-cache: false
       - name: Check platform and version
         run: |
           cargo --version
