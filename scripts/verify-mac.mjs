@@ -8,18 +8,26 @@ import { parse } from "yaml";
 import { desktopRelease } from "../src/shared/desktopRelease.ts";
 
 const root = resolve(import.meta.dirname, "..");
-const release = join(root, "release");
+const release = resolve(root, process.argv[3] ?? "release");
+const arch = process.argv[2] ?? process.arch;
+assert.ok(["arm64", "x64"].includes(arch));
+const cpu = arch === "x64" ? "x86_64" : "arm64";
 const { version } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
-const base = `CraftStation-${version}-arm64`;
-const contents = join(release, "mac-arm64", "CraftStation.app", "Contents");
+const base = `CraftStation-${version}-${arch}`;
+const contents = join(
+  release,
+  arch === "x64" ? "mac" : "mac-arm64",
+  "CraftStation.app",
+  "Contents",
+);
 const resources = join(contents, "Resources");
 const modules = join(resources, "app.asar.unpacked", "node_modules");
-const pty = join(modules, "node-pty", "prebuilds", "darwin-arm64");
+const pty = join(modules, "node-pty", "prebuilds", `darwin-${arch}`);
 const helper = join(pty, "spawn-helper");
 const sidecar = join(
   resources,
   "peripheral-sidecar",
-  "darwin-arm64",
+  `darwin-${arch}`,
   "craftstation-peripheral-sidecar",
 );
 
@@ -30,11 +38,37 @@ for (const file of [
   helper,
   sidecar,
 ]) {
-  execFileSync("lipo", [file, "-verify_arch", "arm64"]);
+  execFileSync("lipo", [file, "-verify_arch", cpu]);
 }
 for (const file of [helper, sidecar]) accessSync(file, constants.X_OK);
 execFileSync("codesign", ["--verify", "--deep", "--strict", resolve(contents, "..")]);
 execFileSync("hdiutil", ["verify", join(release, `${base}.dmg`)], { stdio: "ignore" });
+
+for (const ext of ["zip", "dmg"]) {
+  assert.ok(statSync(join(release, `${base}.${ext}.blockmap`)).size > 0);
+}
+// Run packaged code with the exact Electron ABI on native runners.
+if (process.arch === arch) {
+  execFileSync(
+    join(contents, "MacOS", "CraftStation"),
+    [
+      "-e",
+      `
+    const dir = process.argv[1];
+    const DB = require(dir + "/better-sqlite3");
+    const db = new DB(":memory:");
+    if (db.prepare("SELECT 1").pluck().get() !== 1) throw Error("SQLite smoke test failed");
+    db.close();
+    require(dir + "/node-pty");
+  `,
+      join(resources, "app.asar", "node_modules"),
+    ],
+    {
+      env: { ...process.env, ELECTRON_RUN_AS_NODE: "1" },
+      timeout: 30000,
+    },
+  );
+}
 
 const config = parse(readFileSync(join(resources, "app-update.yml"), "utf8"));
 assert.equal(config.provider, "github");
