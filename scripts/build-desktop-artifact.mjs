@@ -404,7 +404,9 @@ async function main() {
     run("pnpm", ["run", "build"], { cwd: repoRoot });
     run("pnpm", ["run", "clean:sourcemaps"], { cwd: repoRoot });
     run("pnpm", ["run", "prepare:package-assets"], { cwd: repoRoot });
-    run("pnpm", ["run", "prepare:peripheral-sidecar"], { cwd: repoRoot });
+    const sidecarArgs = ["run", "prepare:peripheral-sidecar"];
+    if (platform === "mac" && arch) sidecarArgs.push(arch);
+    run("pnpm", sidecarArgs, { cwd: repoRoot });
   }
 
   // Fail before the expensive clean install/rebuild if tsdown emitted a new

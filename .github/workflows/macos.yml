@@ -5,6 +5,10 @@ on:
     branches: [main]
   workflow_dispatch:
     inputs:
+      native_arm64:
+        type: boolean
+        description: Use a native Apple silicon runner for arm64 and run its Electron smoke test
+        default: false
       publish:
         type: boolean
         description: Publish the version in package.json as a GitHub Release
@@ -13,19 +17,19 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: craftstation-macos-${{ github.ref }}-${{ github.event_name }}
-  cancel-in-progress: false
-
 jobs:
   build:
     if: github.repository == 'Shushushu-coder/CraftStation' && github.ref == 'refs/heads/main'
+    concurrency:
+      group: mac-build-${{ github.event_name }}-${{ matrix.arch }}
+      cancel-in-progress: ${{ github.event_name == 'push' }}
     strategy:
       fail-fast: false
       matrix:
         include:
           - arch: arm64
-            runner: macos-26
+            # Apple silicon hosts can time out in the queue. Xcode supports both targets.
+            runner: ${{ inputs.native_arm64 && 'macos-26' || 'macos-26-intel' }}
           - arch: x64
             runner: macos-26-intel
     runs-on: ${{ matrix.runner }}
@@ -45,8 +49,11 @@ jobs:
           cache: pnpm
       - name: Check platform and version
         run: |
-          test "$(node -p process.arch)" = "$ARCH"
           cargo --version
+          if [[ "$(node -p process.arch)" != "$ARCH" ]]; then
+            test "$ARCH" = arm64
+            rustup target add aarch64-apple-darwin
+          fi
           version=$(node -p 'require("./package.json").version')
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
       - name: Install dependencies and generate protocol
